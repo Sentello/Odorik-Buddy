@@ -113,6 +113,7 @@ import com.odorik.odorikbuddy.ui.theme.LocalAppDimens
 import com.odorik.odorikbuddy.ui.theme.ScreenAccents
 import com.odorik.odorikbuddy.util.AppConstants.MILLISECONDS_PER_DAY
 import com.odorik.odorikbuddy.util.AppConstants.SMS_MAX_LENGTH
+import com.odorik.odorikbuddy.util.CurrencyFormatter
 import com.odorik.odorikbuddy.util.PhoneNumberUtils
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -132,9 +133,16 @@ private fun messageMaxLines(): Int =
 
 @Composable
 private fun ApiMessage(response: String, isError: Boolean, visible: Boolean) {
+    val context = LocalContext.current
     val message = when {
         response.startsWith("successfully_sent") -> {
-            val credit = response.substringAfter("successfully_sent ").trim()
+            // Odorik sends the bare number ("successfully_sent 1037.6656"); show it like
+            // every other amount in the app: "1 037,67 Kč" / "1,037.67 CZK".
+            val raw = response.substringAfter("successfully_sent ").trim()
+            val credit = raw.toDoubleOrNull()?.let { amount ->
+                val language = context.resources.configuration.locales[0].language
+                CurrencyFormatter(context).formatCurrency(amount, language)
+            } ?: raw
             stringResource(R.string.sms_successfully_sent, credit)
         }
         response == "successfully_enqueued" -> stringResource(R.string.sms_successfully_enqueued)

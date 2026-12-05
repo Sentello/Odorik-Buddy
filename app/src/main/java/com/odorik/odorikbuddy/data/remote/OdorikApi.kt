@@ -157,7 +157,10 @@ interface OdorikApi {
         @Query("user") user: String,
         @Query("password") password: String,
         @Query("from") from: String, // ISO 8601 format
-        @Query("to") to: String      // ISO 8601 format
+        @Query("to") to: String,     // ISO 8601 format
+        // Odorik returns at most 2000 records per request, oldest first; further pages
+        // (1-based) are listed in the Odorik-Pages header. Null = first page.
+        @Query("page") page: Int? = null
     ): Response<List<HistoryItem>>
 
     @GET("sms.json")
@@ -165,7 +168,10 @@ interface OdorikApi {
         @Query("user") user: String,
         @Query("password") password: String,
         @Query("from") from: String, // ISO 8601 format
-        @Query("to") to: String      // ISO 8601 format
+        @Query("to") to: String,     // ISO 8601 format
+        // Odorik returns at most 2000 records per request, oldest first; further pages
+        // (1-based) are listed in the Odorik-Pages header. Null = first page.
+        @Query("page") page: Int? = null
     ): Response<List<HistoryItem>>
 
     @GET("public_numbers.json")

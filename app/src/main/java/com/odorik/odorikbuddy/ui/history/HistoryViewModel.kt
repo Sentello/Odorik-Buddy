@@ -41,7 +41,13 @@ class HistoryViewModel @Inject constructor(
         val item: HistoryItem,
         val isChild: Boolean = false,
         val sourceContactName: String = "",
-        val destinationContactName: String = ""
+        val destinationContactName: String = "",
+        /** What the whole call cost: the item's own price plus its redirected legs. */
+        val totalPrice: Double = item.price,
+        /** Rate shown under [totalPrice]; for a forwarded call it is the paid leg's rate. */
+        val pricePerMinute: Double? = item.pricePerMinute,
+        /** A leg whose price is the whole call's price, already shown on the call row above. */
+        val priceShownOnCall: Boolean = false
     )
 
     private val _history = MutableStateFlow<List<HistoryDisplayItem>>(emptyList())
@@ -276,22 +282,25 @@ class HistoryViewModel @Inject constructor(
         val parentIds = parents.map { it.id }.toHashSet()
 
         parents.sortedByDescending { it.date }.forEach { parent ->
+            val children = grouped[parent.id] ?: emptyList()
             displayItems.add(
                 HistoryDisplayItem(
                     item = parent,
                     isChild = false,
                     sourceContactName = contactNameResolver.getContactName(parent.sourceNumber),
-                    destinationContactName = contactNameResolver.getContactName(parent.destinationNumber)
+                    destinationContactName = contactNameResolver.getContactName(parent.destinationNumber),
+                    totalPrice = callTotalPrice(parent, children),
+                    pricePerMinute = callPricePerMinute(parent, children)
                 )
             )
-            val children = grouped[parent.id] ?: emptyList()
             children.sortedByDescending { it.date }.forEach { child ->
                 displayItems.add(
                     HistoryDisplayItem(
                         item = child,
                         isChild = true,
                         sourceContactName = contactNameResolver.getContactName(child.sourceNumber),
-                        destinationContactName = contactNameResolver.getContactName(child.destinationNumber)
+                        destinationContactName = contactNameResolver.getContactName(child.destinationNumber),
+                        priceShownOnCall = legCarriesWholePrice(parent, children, child)
                     )
                 )
             }
@@ -330,3 +339,25 @@ class HistoryViewModel @Inject constructor(
         applyFilters()
     }
 }
+
+/**
+ * What a call cost in total. Odorik bills a forwarded incoming call on its redirected leg
+ * (the incoming part is free), so the call row shows the sum, not "0 Kč".
+ */
+internal fun callTotalPrice(call: HistoryItem, legs: List<HistoryItem>): Double =
+    call.price + legs.sumOf { it.price }
+
+/**
+ * True when [leg] is the only paid part of [call]: the call row already shows its price, so
+ * the "Redirected to" line would only repeat it (0,07 Kč twice reads like 0,14 Kč). With
+ * a paid incoming part or several paid legs each line keeps its own share.
+ */
+internal fun legCarriesWholePrice(call: HistoryItem, legs: List<HistoryItem>, leg: HistoryItem): Boolean =
+    leg.price > 0 && call.price <= 0 && legs.count { it.price > 0 } == 1
+
+/**
+ * The rate to show on the call row. When one leg carries the whole price (a free incoming
+ * call forwarded to a mobile), that leg's rate goes with the price; otherwise the call's own.
+ */
+internal fun callPricePerMinute(call: HistoryItem, legs: List<HistoryItem>): Double? =
+    legs.firstOrNull { legCarriesWholePrice(call, legs, it) }?.pricePerMinute ?: call.pricePerMinute

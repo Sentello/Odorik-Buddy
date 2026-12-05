@@ -179,7 +179,13 @@ private fun CallRow(
             }
         }
         Spacer(modifier = Modifier.width(8.dp))
-        PriceAndDuration(item = item, currencyFormatter = currencyFormatter, language = language)
+        PriceAndDuration(
+            item = item,
+            price = displayItem.totalPrice,
+            pricePerMinute = displayItem.pricePerMinute,
+            currencyFormatter = currencyFormatter,
+            language = language
+        )
     }
 }
 
@@ -199,7 +205,8 @@ private fun RedirectedLegRow(
         item.status == "missed" && (item.ringingLength ?: 0) > 0 ->
             stringResource(R.string.rang_duration, item.ringingLength ?: 0)
         else -> listOfNotNull(
-            item.price.takeIf { it > 0 }?.let { currencyFormatter.formatCurrency(it, language) },
+            item.price.takeIf { it > 0 && !displayItem.priceShownOnCall }
+                ?.let { currencyFormatter.formatCurrency(it, language) },
             item.length?.takeIf { it > 0 }?.let(::formatDuration)
         ).joinToString(" · ")
     }
@@ -348,20 +355,24 @@ internal fun EventIcon(
 @Composable
 private fun PriceAndDuration(
     item: HistoryItem,
+    /** The whole call's price, legs included; see [callTotalPrice]. */
+    price: Double,
+    /** The rate that goes with [price]; see [callPricePerMinute]. */
+    pricePerMinute: Double?,
     currencyFormatter: CurrencyFormatter,
     language: String
 ) {
     Column(horizontalAlignment = Alignment.End) {
         Text(
-            text = currencyFormatter.formatCurrency(item.price, language),
+            text = currencyFormatter.formatCurrency(price, language),
             color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.End,
             style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum")
         )
-        if (item.pricePerMinute != null && item.pricePerMinute > 0) {
+        if (pricePerMinute != null && pricePerMinute > 0) {
             Text(
-                text = currencyFormatter.formatCurrency(item.pricePerMinute, language) + "/min",
+                text = currencyFormatter.formatCurrency(pricePerMinute, language) + "/min",
                 style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
