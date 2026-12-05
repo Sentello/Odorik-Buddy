@@ -1,0 +1,4 @@
+First version on F-Droid.
+• History loads every call, even with a long history period.
+• Forwarded calls show their price and rate.
+• The credit after sending an SMS is shown in CZK.

@@ -1,0 +1,4 @@
+První verze na F-Droidu.
+• Historie načte všechny hovory i při dlouhém období.
+• Přesměrované hovory ukazují svou cenu a sazbu.
+• Kredit po odeslání SMS je v Kč.

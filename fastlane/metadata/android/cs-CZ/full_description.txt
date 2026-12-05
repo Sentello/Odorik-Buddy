@@ -1,0 +1,14 @@
+Neoficiální fanouškovská aplikace pro zákazníky ODORIK.CZ, českého VoIP operátora. Nevytváří ji a není spojená s firmou miniTEL s.r.o. ani s odorik.cz. Potřebujete účet ODORIK.CZ a jeho API heslo (na webu Odoriku v Nastavení účtu → API heslo).
+
+Aplikace komunikuje jen s API Odoriku. Žádná analytika, reklamy ani sledování. Heslo je v zařízení uložené šifrovaně. Aplikace je česky a anglicky.
+
+Funkce:
+• Přehled: kredit, útrata za dnešek a za zvolené období, graf útraty. Během probíhajícího hovoru karta ukazuje, kdo komu volá a jak dlouho, s tlačítkem Zavěsit.
+• Volání: zpětné volání s průběžným stavem, jednorázové přesměrované hovory, oblíbené dlaždice, výběr linky a kontaktu.
+• SMS: dlouhé zprávy s počítadlem znaků, výběr odesílatele a odložené odeslání.
+• Historie: hovory a SMS po dnech s filtry a jmény kontaktů. Každý hovor je uvedený jednou, přesměrované hovory ukazují svou cenu.
+• Přesměrování: pravidla směrování pro sdílená i vlastní čísla.
+• Rychlé volby: přidání, úprava a mazání rychlých voleb účtu.
+• SIM karta (pro účty s mobilní SIM od Odoriku): spotřeba dat, přepínače mobilních dat a LTE, obnovení rychlosti dat, pozastavení a obnovení. Každá placená nebo omezující akce se potvrzuje.
+• Widgety: widget s kreditem a dlaždice pro volání jedním klepnutím.
+• Nastavení: světlý / tmavý režim, barevná schémata, export a import dlaždic a nastavení (nikdy ne hesla).

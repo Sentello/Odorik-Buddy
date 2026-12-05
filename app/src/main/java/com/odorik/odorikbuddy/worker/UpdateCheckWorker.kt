@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.odorik.odorikbuddy.data.repository.UpdateRepository
+import com.odorik.odorikbuddy.util.BuildSource
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Dispatchers
@@ -19,6 +20,8 @@ class UpdateCheckWorker @AssistedInject constructor(
 ) : CoroutineWorker(context, workerParams) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        // Never point an F-Droid install to the forum APK (see UpdateWorkManager).
+        if (!BuildSource.isOwnBuild(applicationContext)) return@withContext Result.success()
         try {
             val result = updateRepository.getAppUpdateInfo()
             result.onSuccess { updateInfo ->

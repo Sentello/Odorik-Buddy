@@ -36,6 +36,8 @@ class MainViewModel @Inject constructor(
      * Ask once — also users updating from an older version whose checks are still off.
      */
     private fun shouldAskAboutUpdates(): Boolean {
+        // F-Droid installs get their updates from F-Droid; the forum APK would not install.
+        if (!updateWorkManager.isOwnBuild()) return false
         if (appPreferences.getString(KEY_UPDATE_PROMPT_ANSWERED) == "true") return false
         if (updateWorkManager.isAutoUpdateEnabled()) {
             // Already on (set in Settings or restored from a backup): nothing to ask.

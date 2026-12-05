@@ -176,6 +176,7 @@
     <string name="section_data">Data</string>
     <string name="section_app">Application</string>
     <string name="version_label">Version</string>
+    <string name="version_updates_by_store">updates via F-Droid</string>
     <string name="auto_update_checking">Automatic Update Checking</string>
     <string name="auto_update_checking_description">Check for a new version once a week</string>
     <string name="direct_calls">Direct Calls</string>

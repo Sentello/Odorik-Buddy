@@ -1,7 +1,7 @@
 {
-  "version": "1.6.2",
-  "download_url": "https://forum.odorik.cz/viewtopic.php?p=48116#p48116",
-  "message": "Nová verze 1.6.2: probíhající hovory, rychlé volby, SIM karta, nový vzhled a opravy Historie.",
-  "message_cs": "Nová verze 1.6.2: Historie ukazuje všechny hovory i při dlouhém období a cenu přesměrovaných hovorů, kredit po odeslání SMS v Kč.",
-  "message_en": "New version 1.6.2: History shows every call even for long periods and the price of forwarded calls; credit after sending an SMS shown in CZK."
+  "version": "1.6.3",
+  "download_url": "https://forum.odorik.cz/viewtopic.php?p=48118#p48118",
+  "message": "Nová verze 1.6.3: probíhající hovory, rychlé volby, SIM karta, nový vzhled a opravy Historie.",
+  "message_cs": "Nová verze 1.6.3: Historie ukazuje všechny hovory a cenu přesměrovaných hovorů, kredit po SMS v Kč, příprava na F-Droid.",
+  "message_en": "New version 1.6.3: History shows every call and the price of forwarded calls, SMS credit in CZK, ready for F-Droid."
 }

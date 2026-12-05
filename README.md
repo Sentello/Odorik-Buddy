@@ -21,6 +21,7 @@ Odorik Buddy is an Android app for the ODORIK.CZ API: see your balance and spend
 *   Requires **Android 7.0** or newer.
 *   Download the latest APK from the [Odorik Buddy thread on the Odorik.cz forum](https://forum.odorik.cz/viewtopic.php?p=48083#p48083) and install it (allow installing apps from that source when Android asks).
 *   If you turn on new-version notices, the app tells you when an update is available and opens its download page.
+*   An F-Droid version is being prepared. F-Droid signs apps with its own key, so the forum APK and the F-Droid app cannot update each other: switching means uninstalling first (export your settings and tiles before; the password is never in the export). The F-Droid version has no new-version notices, F-Droid handles its updates.
 
 ## Logging in
 

@@ -103,6 +103,7 @@ import com.odorik.odorikbuddy.ui.navigation.SettingsRoutes
 import com.odorik.odorikbuddy.ui.settings.SettingsViewModel.BackupUiEvent
 import com.odorik.odorikbuddy.ui.theme.LocalAppDimens
 import com.odorik.odorikbuddy.ui.theme.ScreenAccents
+import com.odorik.odorikbuddy.util.BuildSource
 import com.odorik.odorikbuddy.util.findActivity
 import com.odorik.odorikbuddy.util.openAppSettings
 import com.odorik.odorikbuddy.util.openNotificationSettings
@@ -209,6 +210,8 @@ fun SettingsScreen(
     val simNumbers by viewModel.simNumbers.collectAsState()
 
     val uriHandler = LocalUriHandler.current
+    // F-Droid installs get updates from F-Droid: no forum update check, prompt or dialog.
+    val isOwnBuild = remember { BuildSource.isOwnBuild(context) }
 
     // Update information
     val updateInfo by updateViewModel.updateInfo.collectAsState()
@@ -650,52 +653,54 @@ fun SettingsScreen(
                         icon = Icons.Default.Apps
                     ) {
                         Column {
-                            // Auto-update
-                            TransparentListItem(
-                                headlineContent = { Text(stringResource(R.string.auto_update_checking)) },
-                                supportingContent = {
-                                    Column {
-                                        Text(stringResource(R.string.auto_update_checking_description))
-                                        if (autoUpdateEnabled && !notificationsAllowed) {
-                                            Text(
-                                                stringResource(R.string.update_notifications_off_hint),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.error,
-                                                modifier = Modifier
-                                                    .padding(top = 4.dp)
-                                                    .clickable { context.openNotificationSettings() }
+                            if (isOwnBuild) {
+                                // Auto-update
+                                TransparentListItem(
+                                    headlineContent = { Text(stringResource(R.string.auto_update_checking)) },
+                                    supportingContent = {
+                                        Column {
+                                            Text(stringResource(R.string.auto_update_checking_description))
+                                            if (autoUpdateEnabled && !notificationsAllowed) {
+                                                Text(
+                                                    stringResource(R.string.update_notifications_off_hint),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.error,
+                                                    modifier = Modifier
+                                                        .padding(top = 4.dp)
+                                                        .clickable { context.openNotificationSettings() }
+                                                )
+                                            }
+                                        }
+                                    },
+                                    trailingContent = {
+                                        Switch(
+                                            checked = autoUpdateEnabled,
+                                            onCheckedChange = { enabled ->
+                                                if (enabled) {
+                                                    enableAutoUpdate()
+                                                } else {
+                                                    viewModel.setAutoUpdateEnabled(false)
+                                                }
+                                            },
+                                            colors = SwitchDefaults.colors(
+                                                checkedThumbColor = ScreenAccents.Settings.main(),
+                                                checkedTrackColor = ScreenAccents.Settings.secondary().copy(alpha = 0.5f)
                                             )
+                                        )
+                                    },
+                                    modifier = Modifier.clickable {
+                                        if (!autoUpdateEnabled) {
+                                            enableAutoUpdate()
+                                        } else {
+                                            viewModel.setAutoUpdateEnabled(false)
                                         }
                                     }
-                                },
-                                trailingContent = {
-                                    Switch(
-                                        checked = autoUpdateEnabled,
-                                        onCheckedChange = { enabled ->
-                                            if (enabled) {
-                                                enableAutoUpdate()
-                                            } else {
-                                                viewModel.setAutoUpdateEnabled(false)
-                                            }
-                                        },
-                                        colors = SwitchDefaults.colors(
-                                            checkedThumbColor = ScreenAccents.Settings.main(),
-                                            checkedTrackColor = ScreenAccents.Settings.secondary().copy(alpha = 0.5f)
-                                        )
-                                    )
-                                },
-                                modifier = Modifier.clickable {
-                                    if (!autoUpdateEnabled) {
-                                        enableAutoUpdate()
-                                    } else {
-                                        viewModel.setAutoUpdateEnabled(false)
-                                    }
-                                }
-                            )
-                            HorizontalDivider(
-                                modifier = Modifier.padding(horizontal = 16.dp),
-                                color = MaterialTheme.colorScheme.outlineVariant
-                            )
+                                )
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    color = MaterialTheme.colorScheme.outlineVariant
+                                )
+                            }
                             
                             // Direct calls
                             TransparentListItem(
@@ -748,7 +753,7 @@ fun SettingsScreen(
                             )
 
                             // Version / Update
-                            val isUpdateAvailable = updateViewModel.isUpdateAvailable()
+                            val isUpdateAvailable = isOwnBuild && updateViewModel.isUpdateAvailable()
                             TransparentListItem(
                                 headlineContent = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -767,14 +772,21 @@ fun SettingsScreen(
                                 },
                                 supportingContent = {
                                     Text(
-                                        BuildConfig.VERSION_NAME,
+                                        if (isOwnBuild) BuildConfig.VERSION_NAME
+                                        else "${BuildConfig.VERSION_NAME} · ${stringResource(R.string.version_updates_by_store)}",
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                 },
-                                trailingContent = { Icon(Icons.Default.ChevronRight, contentDescription = null) },
-                                modifier = Modifier.clickable {
-                                    showUpdateDialog = true
-                                    updateViewModel.checkForUpdates()
+                                trailingContent = {
+                                    if (isOwnBuild) Icon(Icons.Default.ChevronRight, contentDescription = null)
+                                },
+                                modifier = if (isOwnBuild) {
+                                    Modifier.clickable {
+                                        showUpdateDialog = true
+                                        updateViewModel.checkForUpdates()
+                                    }
+                                } else {
+                                    Modifier
                                 }
                             )
                         }

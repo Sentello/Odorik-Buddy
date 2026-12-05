@@ -8,6 +8,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.odorik.odorikbuddy.data.local.AppPreferences
 import com.odorik.odorikbuddy.data.repository.UpdateRepository
+import com.odorik.odorikbuddy.util.BuildSource
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +40,13 @@ class UpdateWorkManager @Inject constructor(
      */
     fun scheduleUpdateCheck() {
         scope.launch {
+            // F-Droid and other builds not signed with the user's key cannot install the
+            // forum APK; their store handles updates. Also covers a backup import that
+            // turned checks on.
+            if (!isOwnBuild()) {
+                cancelUpdateCheck()
+                return@launch
+            }
             if (!isAutoUpdateEnabled()) return@launch
 
             val constraints = Constraints.Builder()
@@ -78,11 +86,15 @@ class UpdateWorkManager @Inject constructor(
         }
     }
 
+    /** False for F-Droid and other builds that must not point users to the forum APK. */
+    fun isOwnBuild(): Boolean = BuildSource.isOwnBuild(context)
+
     fun isAutoUpdateEnabled(): Boolean {
         return appPreferences.autoUpdateEnabled
     }
 
     fun performImmediateUpdateCheck() {
+        if (!isOwnBuild()) return
         scope.launch {
             try {
                 updateRepository.getAppUpdateInfo().onSuccess { updateInfo ->

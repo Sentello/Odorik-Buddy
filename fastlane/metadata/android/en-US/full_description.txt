@@ -1,15 +1,14 @@
-Odorik Buddy is a modern Android application for interacting with the ODORIK.CZ API. It allows you to manage your account, make calls, send SMS, and more, all from a clean and intuitive interface.
+Unofficial fan app for customers of ODORIK.CZ, the Czech VoIP operator. It is not made by or affiliated with miniTEL s.r.o. or odorik.cz. You need an ODORIK.CZ account and its API password (Account settings → API password on the Odorik website).
+
+The app talks only to the Odorik API. No analytics, no ads, no tracking. The password is stored encrypted on the device. The app is in Czech and English.
 
 Features:
-• Dashboard: View your account balance, recent calls, and current settings
-• Call Management: Initiate calls through the ODORIK.CZ API
-• SMS Management: Send and receive SMS messages
-• Call Forwarding: Configure your call forwarding settings
-• Billing History: View your call history and billing information
-• Secure Login: Securely log in to your ODORIK.CZ account
-• Modern UI: A beautiful and responsive UI built with Material 3
-• Dark/Light Mode: The app adapts to your system's theme
-
-Built with modern Android technologies including Kotlin, Jetpack Compose, Material 3, MVVM Architecture, Retrofit for API calls, Coroutines & Flow for asynchronous operations, Hilt for dependency injection, Room for local data storage, and Jetpack Security for secure storage of API keys.
-
-This open-source application provides a native and user-friendly way to manage your ODORIK services directly from your Android device.
+• Dashboard: balance, spending for today and a chosen period, a spending chart. While a call is in progress, a card shows who is calling and for how long, with a Hang up button.
+• Calls: callback calls with a live status, one-shot forwarded calls, favourite tiles, line selection and contact picker.
+• SMS: long messages with a character counter, sender selection and scheduled sending.
+• History: calls and SMS by day with filters and contact names. Each call is listed once, forwarded calls show their price.
+• Forwarding: routing rules for shared and own numbers.
+• Speed dials: add, edit and delete the account's speed dials.
+• SIM card (for accounts with an Odorik mobile SIM): data usage, mobile data / LTE switches, data speed restore, suspend and reactivate. Every paid or disruptive action is confirmed.
+• Widgets: a balance widget and tile widgets for one-tap calls.
+• Settings: light / dark mode, colour themes, export and import of tiles and settings (never the password).

@@ -17,8 +17,8 @@ android {
         applicationId = "com.odorik.odorikbuddy"
         minSdk = 24
         targetSdk = 36
-        versionCode = 28
-        versionName = "1.6.2"
+        versionCode = 29
+        versionName = "1.6.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -54,8 +54,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // **New: Attach signing config**
-            signingConfig = signingConfigs.getByName("release")
+            // Signed only where keystore.properties exists (the user's machine). F-Droid
+            // builds without it and signs the APK with its own key.
+            if (rootProject.file("keystore.properties").exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         // **Optional: For debug, it's auto-signed, but you can customize if needed**
         debug {

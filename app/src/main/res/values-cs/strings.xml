@@ -177,6 +177,7 @@
     <string name="section_data">Data</string>
     <string name="section_app">Aplikace</string>
     <string name="version_label">Verze</string>
+    <string name="version_updates_by_store">aktualizace přes F-Droid</string>
     <string name="auto_update_checking">Automatická kontrola aktualizací</string>
     <string name="auto_update_checking_description">Jednou týdně zkontrolovat, jestli nevyšla nová verze</string>
     <string name="direct_calls">Přímé volání</string>
